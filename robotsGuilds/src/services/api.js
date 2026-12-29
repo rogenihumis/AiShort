@@ -1,6 +1,6 @@
 
-const API_URL = '/api/summary';
 
+const API_URL = import.meta.env.VITE_API_URL || '/api/summary';
 export async function generateSummary(text) {
   try {
     const response = await fetch(API_URL, {
