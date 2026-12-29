@@ -1,0 +1,313 @@
+@import url("https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap");
+
+:root {
+  font-family: "Inter", sans-serif;
+  color: #20212b;
+  background: #f7f8fc;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+
+  --primary: #6558e8;
+  --primary-hover: #5145d0;
+  --text: #20212b;
+  --muted: #85889b;
+  --border: #e9eaf1;
+  --surface: #ffffff;
+  --background: #f7f8fc;
+  --success: #209b72;
+  --danger: #dc5555;
+  --radius: 16px;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  min-width: 320px;
+  min-height: 100vh;
+  background: var(--background);
+}
+
+button,
+textarea {
+  font: inherit;
+  resize: none;
+}
+
+button {
+  cursor: pointer;
+  border: none;
+}
+
+#root {
+  min-height: 100vh;
+}
+
+/* APP */
+
+.app {
+  min-height: 100vh;
+}
+
+.container {
+  width: min(100% - 40px, 900px);
+  margin: 0 auto;
+  padding: 60px 0 100px;
+}
+
+/* HEADER */
+
+.header {
+  height: 76px;
+  display: flex;
+  align-items: center;
+  padding: 0 max(calc((100% - 1100px) / 2), 24px);
+  background: var(--surface);
+  border-bottom: 1px solid var(--border);
+}
+
+.header__title {
+  font-size: 19px;
+  font-weight: 700;
+  letter-spacing: -0.6px;
+}
+
+/* MEETING FORM */
+
+.meeting-form {
+  margin-bottom: 32px;
+}
+
+.meeting-form__title {
+  font-size: 20px;
+  font-weight: 700;
+  letter-spacing: -0.5px;
+  margin-bottom: 16px;
+}
+
+.meeting-form__textarea {
+  display: block;
+  width: 100%;
+  min-height: 340px;
+  resize: none;
+  padding: 20px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--surface);
+  color: var(--text);
+  font-size: 14px;
+  line-height: 1.7;
+  outline: none;
+  
+  transition:
+    border 0.2s,
+    box-shadow 0.2s;
+}
+
+.meeting-form__textarea::placeholder {
+  color: #aeb0bf;
+}
+
+.meeting-form__textarea:focus {
+  border-color: var(--primary);
+  box-shadow: 0 0 0 4px rgba(101, 88, 232, 0.09);
+}
+
+.meeting-form__button {
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  gap: 9px;
+  margin-top: 16px;
+  padding: 14px 24px;
+  border-radius: 12px;
+  background: var(--primary);
+  color: white;
+  font-size: 14px;
+  font-weight: 600;
+  transition:
+    background 0.2s,
+    transform 0.2s;
+}
+
+.meeting-form__button:hover:not(:disabled) {
+  background: var(--primary-hover);
+  transform: translateY(-1px);
+}
+
+.meeting-form__button:active:not(:disabled) {
+  transform: translateY(0);
+}
+
+.meeting-form__button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+/* SUMMARY RESULT */
+
+.summary-result {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.summary-card {
+  padding: 24px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--surface);
+  box-shadow: 0 2px 8px rgba(30, 30, 60, 0.025);
+}
+
+.summary-card__title {
+  font-size: 18px;
+  font-weight: 650;
+  margin-bottom: 14px;
+}
+
+.summary-card__text {
+  color: #55586b;
+  font-size: 14px;
+  line-height: 1.8;
+}
+
+/* TASKS LIST */
+
+.tasks-list {
+  padding: 24px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--surface);
+  box-shadow: 0 2px 8px rgba(30, 30, 60, 0.025);
+}
+
+.tasks-list__title {
+  font-size: 18px;
+  font-weight: 650;
+  margin-bottom: 18px;
+}
+
+.tasks-list__items {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.tasks-list__empty {
+  color: var(--muted);
+  font-size: 14px;
+  line-height: 1.7;
+}
+
+/* TASK ITEM */
+
+.task-item {
+  padding: 18px 20px;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: #fcfcfe;
+  transition: border-color 0.2s;
+}
+
+.task-item:hover {
+  border-color: #d5d0fa;
+}
+
+.task-item__title {
+  color: var(--text);
+  font-size: 14px;
+  font-weight: 600;
+  margin-bottom: 10px;
+}
+
+.task-item__meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 16px;
+}
+
+.task-item__meta span {
+  color: var(--muted);
+  font-size: 12px;
+}
+
+/* LOADER */
+
+.loader {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  padding: 28px;
+  color: var(--primary);
+  font-size: 14px;
+  font-weight: 500;
+}
+
+.loader__spinner {
+  width: 20px;
+  height: 20px;
+  border: 2px solid #e6e2ff;
+  border-top-color: var(--primary);
+  border-radius: 50%;
+  animation: spin 0.8s linear infinite;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* ERROR MESSAGE */
+
+.error-message {
+  padding: 14px 18px;
+  border: 1px solid #f4d5d5;
+  border-radius: 12px;
+  background: #fff4f4;
+  color: var(--danger);
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 600px) {
+  .container {
+    width: calc(100% - 32px);
+    padding-top: 36px;
+  }
+
+  .header {
+    height: 64px;
+    padding: 0 16px;
+  }
+
+  .header__title {
+    font-size: 17px;
+  }
+
+  .meeting-form__textarea {
+    min-height: 200px;
+    padding: 16px;
+  }
+
+  .meeting-form__button {
+    width: 100%;
+  }
+
+  .summary-card,
+  .tasks-list {
+    padding: 18px;
+  }
+
+  .task-item {
+    padding: 16px;
+  }
+}
