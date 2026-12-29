@@ -3,7 +3,7 @@
 Веб-приложение для автоматического анализа текста встреч с помощью AI(Claude haiky 5-5). Приложение формирует краткую сводку обсуждения и выделяет задачи с ответственными и сроками выполнения.
 
 
-##Deploy(Use VPN, please for work Claude Haiku 5.5)
+## Deploy(Use VPN, please for work Claude Haiku 5.5)
 https://ai-short-beta.vercel.app/
 
 ## Возможности
